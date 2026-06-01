@@ -1,0 +1,1 @@
+export default function StatCard({ label, value, badge, badgeTone }: { label: string; value: any; badge?: string; badgeTone?: string }) { return <div className="stat-card"><div className="stat-label">{label}</div><div className="stat-value">{value}</div>{badge && <span className={`badge ${badgeTone || 'blue'}`}>{badge}</span>}</div>; }

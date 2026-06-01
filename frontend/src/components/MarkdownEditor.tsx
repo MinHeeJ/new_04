@@ -1,0 +1,1 @@
+export default function MarkdownEditor({ name, placeholder, value, onChange }: { name: string; placeholder?: string; value?: string; onChange?: (value: string) => void }) { return <textarea className="editor-textarea" name={name} placeholder={placeholder} value={value ?? ''} onChange={(e) => onChange?.(e.target.value)} />; }

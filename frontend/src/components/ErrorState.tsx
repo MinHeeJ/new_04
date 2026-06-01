@@ -1,0 +1,1 @@
+export default function ErrorState({ message = '오류가 발생했습니다.', variant }: { message?: string; variant?: string }) { return <div className={`feedback ${variant === 'inline' ? 'error-inline' : ''}`}>{message}</div>; }

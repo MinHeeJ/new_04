@@ -1,0 +1,1 @@
+export default function FeatureImage({ onUpload }: { onUpload?: (file: File) => void }) { return <div className="field"><label>Feature Image</label><input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && onUpload?.(e.target.files[0])} /></div>; }

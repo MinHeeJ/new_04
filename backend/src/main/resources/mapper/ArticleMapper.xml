@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cms.article.ArticleMapper">
+    <select id="selectByCode" resultType="com.cms.article.Article">
+        SELECT *
+        FROM cms_article
+        WHERE article_code = #{articleCode}
+          AND del_flag = false
+        <if test="portalMode != null and portalMode">
+          AND status = 'PUBLISHED'
+        </if>
+        LIMIT 1
+    </select>
+
+    <select id="selectByFolder" resultType="com.cms.article.Article">
+        SELECT *
+        FROM cms_article
+        WHERE folder_code = #{folderCode}
+          AND del_flag = false
+        <if test="portalMode != null and portalMode">
+          AND status = 'PUBLISHED'
+        </if>
+        ORDER BY sort, created_at DESC
+    </select>
+
+    <select id="search" resultType="com.cms.article.Article">
+        SELECT *
+        FROM cms_article
+        WHERE del_flag = false
+          AND (title ILIKE CONCAT('%', #{keyword}, '%') OR content_md ILIKE CONCAT('%', #{keyword}, '%'))
+        <if test="portalMode != null and portalMode">
+          AND status = 'PUBLISHED'
+        </if>
+        ORDER BY published_at DESC NULLS LAST, updated_at DESC
+        LIMIT 50
+    </select>
+</mapper>

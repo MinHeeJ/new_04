@@ -1,0 +1,1 @@
+export default function Toggle({ label, checked, onChange }: { label?: string; checked?: boolean; onChange?: (value: boolean) => void }) { return <div className="toggle"><span>{label}</span><button type="button" className={`toggle-switch ${checked ? 'active' : ''}`} onClick={() => onChange?.(!checked)}><span /></button></div>; }

@@ -1,0 +1,1 @@
+export default function EditorToolbar({ tools = [], autoSaveBadge }: { tools?: string[]; autoSaveBadge?: boolean }) { return <div className="toolbar">{tools.map((tool) => <button className="btn btn-secondary" type="button" key={tool}>{tool}</button>)}{autoSaveBadge && <span className="badge neutral">Autosaved</span>}</div>; }

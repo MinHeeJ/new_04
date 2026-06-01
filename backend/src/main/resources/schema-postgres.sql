@@ -1,0 +1,74 @@
+CREATE TABLE IF NOT EXISTS cms_user (
+    id BIGSERIAL PRIMARY KEY,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(50) NOT NULL DEFAULT 'ADMIN',
+    active BOOLEAN NOT NULL DEFAULT true,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE cms_user ADD COLUMN IF NOT EXISTS password VARCHAR(255);
+ALTER TABLE cms_user ADD COLUMN IF NOT EXISTS role VARCHAR(50) NOT NULL DEFAULT 'ADMIN';
+ALTER TABLE cms_user ADD COLUMN IF NOT EXISTS active BOOLEAN NOT NULL DEFAULT true;
+ALTER TABLE cms_user ADD COLUMN IF NOT EXISTS created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE cms_user ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+CREATE TABLE IF NOT EXISTS cms_folder (
+    id BIGSERIAL PRIMARY KEY,
+    folder_code VARCHAR(64) NOT NULL UNIQUE,
+    parent_folder_code VARCHAR(64) NOT NULL DEFAULT '-1',
+    title VARCHAR(200) NOT NULL,
+    description TEXT,
+    active BOOLEAN NOT NULL DEFAULT true,
+    sort INTEGER NOT NULL DEFAULT 0,
+    created_by VARCHAR(100),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_by VARCHAR(100),
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    del_flag BOOLEAN NOT NULL DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS cms_article (
+    id BIGSERIAL PRIMARY KEY,
+    article_code VARCHAR(64) NOT NULL UNIQUE,
+    folder_code VARCHAR(64) NOT NULL,
+    title VARCHAR(300) NOT NULL,
+    content_md TEXT,
+    status VARCHAR(30) NOT NULL DEFAULT 'DRAFT',
+    published_at TIMESTAMP,
+    sort INTEGER NOT NULL DEFAULT 0,
+    created_by VARCHAR(100),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_by VARCHAR(100),
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    del_flag BOOLEAN NOT NULL DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS cms_attachment (
+    id BIGSERIAL PRIMARY KEY,
+    attachment_code VARCHAR(64) NOT NULL UNIQUE,
+    original_name VARCHAR(255) NOT NULL,
+    stored_name VARCHAR(255) NOT NULL,
+    file_url VARCHAR(500) NOT NULL,
+    download_url VARCHAR(500) NOT NULL,
+    mime_type VARCHAR(150),
+    file_size BIGINT NOT NULL,
+    storage_type VARCHAR(30) NOT NULL DEFAULT 'local',
+    created_by VARCHAR(100),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    del_flag BOOLEAN NOT NULL DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS cms_attachment_ref (
+    id BIGSERIAL PRIMARY KEY,
+    attachment_code VARCHAR(64) NOT NULL,
+    ref_type VARCHAR(50) NOT NULL,
+    ref_code VARCHAR(64) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_cms_folder_parent ON cms_folder(parent_folder_code);
+CREATE INDEX IF NOT EXISTS idx_cms_article_folder ON cms_article(folder_code);
+CREATE INDEX IF NOT EXISTS idx_cms_article_status ON cms_article(status);
+CREATE INDEX IF NOT EXISTS idx_cms_attachment_ref ON cms_attachment_ref(ref_type, ref_code);

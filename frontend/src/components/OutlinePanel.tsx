@@ -1,0 +1,1 @@
+export default function OutlinePanel({ title = 'ON THIS PAGE', headings = [] }: { title?: string; headings?: { id: string; text: string }[] }) { return <aside className="outline-panel"><strong>{title}</strong><nav className="stack" style={{ marginTop: 12 }}>{headings.map((h) => <a className="muted" href={`#${h.id}`} key={h.id}>{h.text}</a>)}</nav></aside>; }
